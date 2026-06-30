@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+._*
+*.log
+
+.env
+.env.*
+!.env.example
+server/data/users.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

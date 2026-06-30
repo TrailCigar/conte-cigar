@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 传承管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; }
+        
+        .sidebar {
+            width: 250px; background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff; padding: 20px; position: fixed; height: 100vh;
+        }
+        .sidebar .logo h1 { color: #c9a962; font-size: 20px; text-align: center; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar nav ul { list-style: none; }
+        .sidebar nav ul li { margin-bottom: 10px; }
+        .sidebar nav ul li a {
+            display: flex; align-items: center;
+            padding: 12px 15px; color: rgba(255,255,255,0.8);
+            text-decoration: none; border-radius: 8px; transition: all 0.3s;
+        }
+        .sidebar nav ul li a:hover { background: rgba(201,169,98,0.2); color: #c9a962; }
+        .sidebar nav ul li a.active { background: rgba(201,169,98,0.3); color: #c9a962; }
+        .sidebar .logout { position: absolute; bottom: 20px; width: calc(100% - 40px); }
+        .sidebar .logout button {
+            width: 100%; padding: 12px;
+            background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5);
+            border-radius: 8px; color: #ef4444; cursor: pointer;
+        }
+
+        .main-content { flex: 1; margin-left: 250px; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .header h2 { color: #1a1a2e; }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: 500; transition: all 0.3s;
+        }
+        .btn-primary { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #1a1a2e; }
+        .btn:hover { transform: translateY(-2px); }
+
+        .table-container { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden; }
+        .table-container table { width: 100%; border-collapse: collapse; }
+        .table-container th, .table-container td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .table-container th { background: #f8f9fa; color: #666; font-weight: 600; }
+        .table-container tr:hover { background: #f8f9fa; }
+
+        .action-btns { display: flex; gap: 10px; }
+        .action-btn {
+            padding: 6px 12px; border: none; border-radius: 6px;
+            cursor: pointer; font-size: 12px; transition: all 0.3s;
+        }
+        .action-btn.edit { background: #ffc107; color: #1a1a2e; }
+        .action-btn.delete { background: #dc3545; color: #fff; }
+
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff; margin: 5% auto;
+            padding: 20px; border-radius: 12px;
+            width: 90%; max-width: 600px;
+            position: relative;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #666; margin-bottom: 5px; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 14px;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .btn-group { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+        .btn-secondary { background: #6c757d; color: #fff; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><a href="dashboard.html" style="color: inherit; text-decoration: none;"><h1>CONTE CIGAR</h1></a></div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html"><i>📊</i> 仪表盘</a></li>
+                <li><a href="products.html"><i>📦</i> 产品管理</a></li>
+                <li><a href="blogs.html"><i>📝</i> 博客管理</a></li>
+                <li><a href="slides.html"><i>🎠</i> 轮播图管理</a></li>
+                <li><a href="heritage.html" class="active"><i>🏛️</i> 传承管理</a></li>
+                <li><a href="craft.html"><i>👨‍🎨</i> 工艺管理</a></li>
+                <li><a href="settings.html"><i>⚙️</i> 系统设置</a></li>
+            </ul>
+        </nav>
+        <div class="logout"><button id="logoutBtn"><i>🚪</i> 退出登录</button></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <h2>传承管理</h2>
+            <button class="btn btn-primary" onclick="openAddModal()">➕ 添加传承区块</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>标题</th>
+                        <th>副标题</th>
+                        <th>内容摘要</th>
+                        <th>图片</th>
+                        <th>排序</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="heritageTableBody">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="heritageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加传承区块</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="heritageForm">
+                <input type="hidden" id="heritageId">
+                <div class="form-group">
+                    <label>标题</label>
+                    <input type="text" id="heritageTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>副标题</label>
+                    <input type="text" id="heritageSubtitle">
+                </div>
+                <div class="form-group">
+                    <label>内容</label>
+                    <textarea id="heritageContent"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>图片URL</label>
+                    <input type="text" id="heritageImage">
+                </div>
+                <div class="form-group">
+                    <label>排序序号</label>
+                    <input type="number" id="heritageOrder" value="1" min="1">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        const token = localStorage.getItem('access_token');
+        
+        if (!token) { window.location.href = 'login.html'; }
+        
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('access_token');
+            window.location.href = 'login.html';
+        });
+
+        async function loadHeritage() {
+            const response = await fetch(`${API_BASE}/content/heritage`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const sections = await response.json();
+            sections.sort((a, b) => (a.order || 0) - (b.order || 0));
+            const tbody = document.getElementById('heritageTableBody');
+            tbody.innerHTML = sections.map(s => `
+                <tr>
+                    <td>${s.id}</td>
+                    <td>${s.title}</td>
+                    <td>${s.subtitle || '-'}</td>
+                    <td>${s.content ? s.content.substring(0, 50) + '...' : '-'}</td>
+                    <td>${s.image ? '✓' : '-'}</td>
+                    <td>${s.order || 1}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn edit" onclick="openEditModal('${s.id}')">编辑</button>
+                            <button class="action-btn delete" onclick="deleteHeritage('${s.id}')">删除</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = '添加传承区块';
+            document.getElementById('heritageForm').reset();
+            document.getElementById('heritageId').value = '';
+            document.getElementById('heritageModal').style.display = 'block';
+        }
+
+        async function openEditModal(id) {
+            const response = await fetch(`${API_BASE}/content/heritage/${id}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const section = await response.json();
+            document.getElementById('modalTitle').textContent = '编辑传承区块';
+            document.getElementById('heritageId').value = section.id;
+            document.getElementById('heritageTitle').value = section.title;
+            document.getElementById('heritageSubtitle').value = section.subtitle || '';
+            document.getElementById('heritageContent').value = section.content || '';
+            document.getElementById('heritageImage').value = section.image || '';
+            document.getElementById('heritageOrder').value = section.order || 1;
+            document.getElementById('heritageModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('heritageModal').style.display = 'none';
+        }
+
+        document.getElementById('heritageForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('heritageId').value;
+            const data = {
+                title: document.getElementById('heritageTitle').value,
+                subtitle: document.getElementById('heritageSubtitle').value,
+                content: document.getElementById('heritageContent').value,
+                image: document.getElementById('heritageImage').value,
+                order: parseInt(document.getElementById('heritageOrder').value) || 1
+            };
+
+            const url = id ? `${API_BASE}/content/heritage/${id}` : `${API_BASE}/content/heritage`;
+            const method = id ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method, headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeModal();
+                loadHeritage();
+            }
+        });
+
+        async function deleteHeritage(id) {
+            if (!confirm('确定要删除这个传承区块吗？')) return;
+            const response = await fetch(`${API_BASE}/content/heritage/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (response.ok) loadHeritage();
+        }
+
+        window.onclick = (e) => {
+            if (e.target == document.getElementById('heritageModal')) closeModal();
+        };
+
+        loadHeritage();
+    </script>
+</body>
+</html>

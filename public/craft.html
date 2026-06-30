@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craft Philosophy | Conte Cigar</title>
+  <meta name="description" content="Explore Conte Cigar's mastery of earth and time - our craftsmanship and philosophy.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--color-wine);
+      color: var(--color-gold);
+      font-size: 1.5rem;
+    }
+    .craft-card {
+      overflow: hidden;
+    }
+    .craft-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-container">
+    <p>Loading Craft Philosophy...</p>
+  </div>
+
+  <div id="content" style="display: none;">
+    <header>
+      <nav>
+        <div class="logo">
+          <a href="index.html" aria-label="Go to homepage">
+            <img id="siteLogo" src="" alt="Conte Cigar Logo">
+          </a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+          <li><a href="craft.html">Craft</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </nav>
+    </header>
+
+    <section class="page-hero" id="craftHero">
+      <div class="page-hero-content">
+        <h1 id="craftTitle">Craft Philosophy</h1>
+        <p class="tagline" id="craftSubtitle">The Art of Mastering Earth and Time</p>
+      </div>
+    </section>
+
+    <section class="craft-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>The Art of Conte</h2>
+          <div class="section-divider"></div>
+          <p id="craftIntro">At Conte Cigar, we believe extraordinary cigars are born from the perfect marriage of nature's gifts and human wisdom.</p>
+        </div>
+
+        <div class="craft-grid" id="craftGrid"></div>
+      </div>
+    </section>
+
+    <section class="heritage-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Philosophy</h2>
+          <div class="section-divider"></div>
+          <p>The beliefs that guide us</p>
+        </div>
+
+        <div class="philosophy-grid" id="philosophyGrid"></div>
+      </div>
+    </section>
+
+    <section style="background: var(--color-cream); padding: 100px 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 2.5rem; color: var(--color-wine); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 4px;">
+          Experience Conte
+        </h2>
+        <p style="color: var(--color-text-light); font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Explore our legendary collections and discover the pinnacle of cigar craftsmanship.
+        </p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <a href="collections.html" class="collection-btn">Collections</a>
+          <a href="contact.html" class="collection-btn">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="blog-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Brand Blog</h2>
+          <div class="section-divider"></div>
+          <p>Latest brand news and industry insights</p>
+        </div>
+
+        <div class="blog-grid" id="blogGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Conte Cigar</h4>
+          <p id="footerTagline">The Light of Power, The Weight of Responsibility</p>
+          <p>Since 1940</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="heritage.html">Heritage</a>
+          <a href="craft.html">Craft</a>
+          <a href="collections.html">Collections</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Collections</h4>
+          <a href="collections.html#padrino">Padrino Series</a>
+          <a href="collections.html#reserva">Reserva Series</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p id="footerContact">La Romana, Dominican Republic</p>
+          <p id="footerEmail">info@contecigar.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Conte Cigar. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    const fallbackData = {
+      site: {
+        tagline: 'The Light of Power, The Weight of Responsibility'
+      },
+      images: {
+        logo: 'https://images.unsplash.com/photo-1562601579-599dec564e06?w=200&h=200&fit=crop',
+        craftHero: 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=1920&q=80'
+      },
+      craft: {
+        title: 'Craft Philosophy',
+        subtitle: 'The Art of Mastering Earth and Time',
+        intro: 'At Conte Cigar, we believe extraordinary cigars are born from the perfect marriage of nature\'s gifts and human wisdom.',
+        sections: [
+          { title: 'The Gift of Dominican Soil', content: 'Conte\'s roots run deep in the fertile red soil of the Dominican Republic. Our tobacco estates benefit from ideal climate conditions.', image: 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=800&q=80' },
+          { title: 'Ninth-Dan Master Craft', content: 'At Conte, roller training is a rigorous fifteen-year journey. Our masters undergo intensive apprenticeship.', image: 'https://images.unsplash.com/photo-1566675861169-d5d8c69da5c9?w=800&q=80' },
+          { title: 'Hand Selection', content: 'Every tobacco leaf used in Conte cigars undergoes rigorous manual selection. Only the finest leaves are chosen.', image: 'https://images.unsplash.com/photo-1551029506-0807df4e2031?w=800&q=80' },
+          { title: 'Time-Honored Aging', content: 'Time is Conte\'s secret ingredient. All tobacco undergoes at least ten years of aging in our temperature-controlled cellars.', image: 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=800&q=80' }
+        ],
+        philosophy: [
+          { title: 'Power is Armor', content: 'The intense spice of the first stage represents the courage to protect the family. This is Conte\'s understanding of power - not oppression, but protection.' },
+          { title: 'Responsibility is Foundation', content: 'The rich sweetness of the mid-to-late stage represents deep care and shelter for the family. This is Conte\'s commitment - quality and responsibility that age beautifully.' }
+        ]
+      },
+      contact: {
+        headquarters: 'La Romana, Dominican Republic',
+        email: 'info@contecigar.com'
+      }
+    };
+
+    function makeAbsoluteUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('http://') || url.startsWith('https://')) return url;
+      if (url.startsWith('//')) return 'https:' + url;
+      if (url.startsWith('/')) {
+        return window.location.origin + url;
+      }
+      return url;
+    }
+
+    async function loadContent() {
+      let data = fallbackData;
+      
+      try {
+        const response = await fetch(`${API_BASE}/content/public`);
+        if (response.ok) {
+          data = await response.json();
+        }
+      } catch (err) {
+        console.warn('API not available, using local data:', err);
+      }
+
+      document.getElementById('siteLogo').src = makeAbsoluteUrl(data.images?.logo) || fallbackData.images.logo;
+
+      const craftCarousel = data.images?.carousel?.craft;
+      if (craftCarousel && craftCarousel.length > 0) {
+        document.getElementById('craftHero').style.backgroundImage = 'url(' + makeAbsoluteUrl(craftCarousel[0].image) + ')';
+        if (craftCarousel[0].title) {
+          document.getElementById('craftTitle').textContent = craftCarousel[0].title;
+        }
+        if (craftCarousel[0].subtitle) {
+          document.getElementById('craftSubtitle').textContent = craftCarousel[0].subtitle;
+        }
+      } else {
+        document.getElementById('craftHero').style.backgroundImage = 'url(' + fallbackData.images.craftHero + ')';
+      }
+
+      const craft = data.craft || fallbackData.craft;
+      // 只有当轮播图没有设置title时才使用默认值
+      if (!craftCarousel || craftCarousel.length === 0 || !craftCarousel[0].title) {
+        document.getElementById('craftTitle').textContent = craft.title || 'Craft Philosophy';
+      }
+      if (!craftCarousel || craftCarousel.length === 0 || !craftCarousel[0].subtitle) {
+        document.getElementById('craftSubtitle').textContent = craft.subtitle || 'The Art of Mastering Earth and Time';
+      }
+      document.getElementById('craftIntro').textContent = craft.intro || '';
+
+      if (craft.sections && craft.sections.length > 0) {
+        const craftGrid = document.getElementById('craftGrid');
+        craftGrid.innerHTML = '';
+
+        craft.sections.forEach((section, index) => {
+          const card = document.createElement('div');
+          card.className = 'craft-card';
+          card.innerHTML = `
+            <img src="${makeAbsoluteUrl(section.image) || 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=800&q=80'}" alt="${section.title || ''}">
+            <h3>${section.title || ''}</h3>
+            <p>${section.content || ''}</p>
+          `;
+          craftGrid.appendChild(card);
+        });
+      }
+
+      if (craft.philosophy && craft.philosophy.length > 0) {
+        const philosophyGrid = document.getElementById('philosophyGrid');
+        philosophyGrid.innerHTML = '';
+
+        craft.philosophy.forEach((item) => {
+          const philosophyItem = document.createElement('div');
+          philosophyItem.className = 'philosophy-item';
+          philosophyItem.innerHTML = `
+            <h4>${item.title || ''}</h4>
+            <p>${item.content || ''}</p>
+          `;
+          philosophyGrid.appendChild(philosophyItem);
+        });
+      }
+
+      await loadBlogs();
+
+      document.getElementById('footerTagline').textContent = data.site?.tagline || fallbackData.site.tagline;
+      document.getElementById('footerContact').textContent = data.contact?.headquarters || fallbackData.contact.headquarters;
+      document.getElementById('footerEmail').textContent = data.contact?.email || fallbackData.contact.email;
+
+      document.title = (craft.title || 'Craft Philosophy') + ' | Conte Cigar';
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    }
+
+    async function loadBlogs() {
+      try {
+        const response = await fetch(`${API_BASE}/content/blogs`);
+        if (response.ok) {
+          const blogs = await response.json();
+          const publishedBlogs = blogs.filter(blog => blog.isPublished);
+          
+          const blogGrid = document.getElementById('blogGrid');
+          blogGrid.innerHTML = '';
+
+          publishedBlogs.forEach(blog => {
+            const blogCard = document.createElement('div');
+            blogCard.className = 'blog-card';
+            blogCard.innerHTML = `
+              <img src="${makeAbsoluteUrl(blog.image) || 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=600&q=80'}" alt="${blog.title || ''}">
+              <div class="blog-card-content">
+                <span class="blog-category">${blog.category || ''}</span>
+                <h3>${blog.title || ''}</h3>
+                <p>${blog.subtitle || ''}</p>
+                <div class="blog-meta">
+                  <span>${blog.author || 'Unknown'}</span>
+                  <span>${blog.date || ''}</span>
+                </div>
+                <p class="blog-excerpt">${blog.content ? blog.content.substring(0, 100) + '...' : ''}</p>
+                <a href="article.html?id=${blog.id}" class="blog-read-more">Read More →</a>
+              </div>
+            `;
+            blogGrid.appendChild(blogCard);
+          });
+        }
+      } catch (err) {
+        console.warn('Failed to load blogs:', err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadContent);
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

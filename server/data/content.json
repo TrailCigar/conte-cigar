@@ -1,0 +1,312 @@
+{
+  "site": {
+    "title": "Conte Cigar",
+    "tagline": "The Embers of Power, The Weight of Responsibility",
+    "description": "Premium handcrafted cigars since 1940"
+  },
+  "homeIntro": {
+    "title": "The Light of Power, The Weight of Responsibility",
+    "paragraph1": "1940s Manhattan, in a private study behind the bustling city, the Conte family crafted unique tributes for elite families. Each cigar carries the trust and commitment between families.",
+    "paragraph2": "In 1990, the family returned to the golden fields of the Dominican Republic, acquiring fertile estates in La Romana Province, achieving \"absolute control\" from seed to finished cigar.",
+    "paragraph3": "Today, Conte Cigar continues to uphold the belief of \"The Light of Power, The Weight of Responsibility\" - every cigar carries over 80 years of wisdom and experience."
+  },
+  "images": {
+    "logo": "/uploads/image-1777985783186-298865168.png",
+    "hero": "https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=1920&q=80",
+    "carousel": [
+      {
+        "id": "1",
+        "image": "/uploads/image-1782790284033-701051849.png",
+        "title": "The Padrino Series",
+        "subtitle": "Legend Reborn",
+        "buttonText": "Explore Collection",
+        "buttonLink": "#products",
+        "section": "heritage",
+        "button_text": "",
+        "button_link": "",
+        "order": 2
+      },
+      {
+        "id": "2",
+        "image": "/uploads/image-1782790284368-912897330.png",
+        "title": "Our Heritage",
+        "subtitle": "Since 1940",
+        "buttonText": "Discover Story",
+        "buttonLink": "#heritage",
+        "section": "home",
+        "button_text": "",
+        "button_link": "",
+        "order": 1
+      },
+      {
+        "id": "3",
+        "image": "/uploads/image-1782790283979-695576764.png",
+        "title": "Master Craftsmanship",
+        "subtitle": "Fifteen Years of Training",
+        "buttonText": "Learn More",
+        "buttonLink": "#craft",
+        "section": "blog",
+        "button_text": "",
+        "button_link": "",
+        "order": 1
+      },
+      {
+        "id": "1779619070144",
+        "section": "product",
+        "image": "http://localhost:3001/uploads/image-1778161279125-677048056.jpg",
+        "title": "Edición Limitada",
+        "subtitle": "Limited Edition - Rare & Exclusive",
+        "button_text": "",
+        "button_link": "",
+        "order": 1
+      },
+      {
+        "id": "1779619549594",
+        "section": "craft",
+        "image": "/uploads/image-1782790284410-415702960.png",
+        "title": "Craftsmanship",
+        "subtitle": "",
+        "button_text": "",
+        "button_link": "",
+        "order": 1
+      },
+      {
+        "id": "1782790523683",
+        "section": "contact",
+        "image": "http://localhost:3001/uploads/image-1782788160058-355886161.png",
+        "title": "Contact Us",
+        "subtitle": "We look forward to your inquiry",
+        "button_text": "",
+        "button_link": "",
+        "order": 1
+      }
+    ],
+    "heritageHero": "/uploads/image-1778157911403-460171468.jpg",
+    "craftHero": "/uploads/image-1778164663812-152589777.jpg",
+    "collectionsHero": "/uploads/image-1778161279125-677048056.jpg",
+    "contactHero": "/uploads/image-1778336948523-953395853.jpg",
+    "introVisual": "/uploads/image-1782797576982-770971684.png",
+    "craftPreview1": "/uploads/image-1778164795328-48666712.jpg",
+    "craftPreview2": "https://images.unsplash.com/photo-1551029506-0807df4e2031?w=600&q=80"
+  },
+  "products": [
+    {
+      "id": "padrino",
+      "name": "The Padrino Series",
+      "subtitle": "The Godfather Series - Legend Reborn",
+      "description": "The Padrino Series is our magnum opus - a perfect recreation of the private blend crafted for discerning clientele in 1940s Manhattan.",
+      "image": "http://localhost:3001/uploads/image-1778164663812-152589777.jpg",
+      "specs": {
+        "strength": "Medium-Full",
+        "wrapper": "Dominican Corojo",
+        "binder": "Dominican Habano",
+        "filler": "Dominican Ligero",
+        "aging": "5+ years",
+        "size": "Robusto 5"
+      },
+      "flavor": {
+        "opening": "Bold, spicy, with hints of black pepper",
+        "mid": "Creamy sweetness, cedar, and roasted nuts",
+        "finish": "Dark chocolate, aged oak, leather"
+      }
+    },
+    {
+      "id": "reserva",
+      "name": "The Reserva Series",
+      "subtitle": "The Collection Series - Ultimate Private Reserve",
+      "description": "The Reserva Series represents our ultimate commitment to perfection. Designed for those who pursue the ultimate rich experience.",
+      "image": "http://localhost:3001/uploads/image-1777954727598-794702207.png",
+      "specs": {
+        "strength": "Full",
+        "wrapper": "Dominican Oscuro",
+        "binder": "Dominican Criollo",
+        "filler": "Dominican Piloto Cubano",
+        "aging": "5+ years",
+        "size": "Churchill 7"
+      },
+      "flavor": {
+        "opening": "Earthy, espresso, dried fruit",
+        "mid": "Rich caramel, cinnamon, dark roast coffee",
+        "finish": "Vanilla bean, aged tobacco, molasses"
+      }
+    },
+    {
+      "id": "limited",
+      "name": "Edición Limitada",
+      "subtitle": "Limited Edition - Rare & Exclusive",
+      "description": "Our Edición Limitada represents the pinnacle of Conte craftsmanship. Each year, only 200 hand-numbered boxes are produced.",
+      "image": "http://localhost:3001/uploads/image-1778161279125-677048056.jpg",
+      "specs": {
+        "strength": "Full-Bodied",
+        "wrapper": "Ecuadorian Habano",
+        "binder": "Dominican San Andrés",
+        "filler": "Dominican & Nicaraguan",
+        "aging": "8+ years",
+        "size": "Perfecto Round"
+      },
+      "flavor": {
+        "opening": "Blackcurrant, dark chocolate, black pepper",
+        "mid": "Orange zest, nutmeg, leather",
+        "finish": "Oak, clove, lingering sweetness"
+      }
+    },
+    {
+      "id": "Conte Classic",
+      "name": "Conte Classic",
+      "subtitle": "Limited Edition - Rare & Exclusive",
+      "description": "Conte ClassicConte ClassicConte ClassicConte Classic",
+      "image": "http://127.0.0.1:3002/uploads/image-1782788090533-38538670.jpg",
+      "specs": {
+        "strength": "Mild",
+        "wrapper": "",
+        "binder": "",
+        "filler": "",
+        "aging": "",
+        "size": ""
+      },
+      "flavor": {
+        "opening": "",
+        "mid": "",
+        "finish": ""
+      }
+    }
+  ],
+  "heritage": {
+    "title": "Our Heritage",
+    "subtitle": "From Shadows to Sunlight",
+    "intro": "From Manhattan's private studies to Dominican sunlit estates, Conte's story is an eternal legend of heritage, responsibility, and ultimate quality.",
+    "sections": [
+      {
+        "year": "1940s",
+        "title": "The Highest Pact in New York's Shadows",
+        "content": "In the private studies behind Manhattan's glittering facade, the Conte family crafted unique tributes for powerful families. Each cigar carried trust and commitment between families, witnessing silent pacts."
+      },
+      {
+        "year": "1960s",
+        "title": "The Second Generation's Steadfastness",
+        "content": "The second generation inherited the family business and established an even more exclusive club-style service model in New York. The Ninth-Dan Master rating system was perfected during this period."
+      },
+      {
+        "year": "1980s",
+        "title": "The Call of the Soul",
+        "content": "As globalization arrived, the third generation began to contemplate a fundamental question: Where should true Conte quality be rooted? The answer was clear - Dominican Republic."
+      },
+      {
+        "year": "1990",
+        "title": "Return to the Soul's Homeland",
+        "content": "A historic moment arrived. The Conte family acquired fertile estates in La Romana province, achieving 'absolute control' from seed, soil to rolling."
+      },
+      {
+        "year": "2000s",
+        "title": "The Golden Era",
+        "content": "The estates entered full operation, and Conte's quality reached new heights. Aging cellars with over fifteen years of inventory were established, providing the foundation for Padrino series recreation."
+      },
+      {
+        "year": "Today",
+        "title": "Timeless Heritage",
+        "content": "Today, Conte Cigar continues to uphold the belief of 'The Embers of Power, The Weight of Responsibility.' Every cigar carries over eighty years of wisdom and experience."
+      }
+    ]
+  },
+  "craft": {
+    "title": "Craft & Philosophy",
+    "subtitle": "Mastery of Earth and Time 2023",
+    "intro": "At Conte Cigar, we believe that exceptional cigars are born from the perfect marriage of nature's gifts and human expertise.",
+    "sections": [
+      {
+        "id": "1",
+        "order": 1,
+        "title": "The Gift of Dominican Soil",
+        "content": "Conte's roots run deep in the fertile red soil of the Dominican Republic. Our tobacco estates benefit from ideal climate conditions, with rich volcanic ash and optimal humidity levels that have been cultivated over generations.",
+        "image": "/uploads/image-1777952511375-267268143.jpg",
+        "subtitle": ""
+      },
+      {
+        "id": "2",
+        "order": 2,
+        "title": "Ninth-Dan Master Craft",
+        "content": "At Conte, roller training is a rigorous fifteen-year journey. Our masters undergo intensive apprenticeship, learning to分级 (grade), bend, and roll tobacco leaves with precision that borders on the spiritual.",
+        "image": "/uploads/image-1782788090511-723558733.jpg",
+        "subtitle": ""
+      },
+      {
+        "id": "3",
+        "order": 3,
+        "title": "Hand Selection",
+        "content": "Every tobacco leaf used in Conte cigars undergoes rigorous manual selection. Only the finest leaves from the top third of the plant are chosen, ensuring a smoking experience of unparalleled quality.",
+        "image": "/uploads/image-1782790283979-695576764.png",
+        "subtitle": ""
+      }
+    ],
+    "philosophy": [
+      {
+        "title": "Power is Armor",
+        "content": "The bold, spicy notes at first draw represent the courage to protect one's family. This is Conte's understanding of power - not oppression, but protection."
+      },
+      {
+        "title": "Responsibility is Foundation",
+        "content": "The rich, sweet finish in the middle and latter stages represents deep affection and shelter for family. This is Conte's promise - quality and responsibility remain unchanged through time."
+      }
+    ]
+  },
+  "contact": {
+    "headquarters": "La Romana, Dominican Republic",
+    "address": "Conte Estate, La Romana Province, Dominican Republic",
+    "newYork": "Hong Kong",
+    "email": "info@contecigar.com",
+    "vipEmail": "vip@contecigar.com",
+    "phone": "+1 (809) 43952058",
+    "nyPhone": "+852 5555-0123",
+    "hours": "Monday - Friday: 9:00 AM - 6:00 PM (Local Time)"
+  },
+  "blogs": [
+    {
+      "id": "1",
+      "title": "Exploring the Soul of Dominican Cigars",
+      "subtitle": "A closer look at the growing craft behind the Conte estate",
+      "content": "The Dominican Republic is regarded as one of the sacred places of the cigar world, blessed with ideal climate and soil conditions. The Conte estate is located in La Romana Province, where volcanic-ash-rich land creates an exceptional environment for tobacco cultivation.\n\nOur tobacco is grown with traditional methods, and every plant is cared for with patience and precision. From sowing to harvest, the process can take up to three years. After harvesting, the leaves undergo strict selection and grading; only the finest leaves are allowed to move on to the next stage of production.",
+      "image": "/uploads/image-1778164159864-477620786.jpg",
+      "author": "Conte Team",
+      "date": "2024-01-15",
+      "category": "Craft",
+      "tags": [
+        "cultivation",
+        "Dominican Republic",
+        "craft"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "2",
+      "title": "The Heritage Path of a Ninth-Dan Master",
+      "subtitle": "Fifteen years of apprenticeship, discipline, and honor",
+      "content": "At Conte, becoming a qualified master cigar roller requires fifteen years of demanding training. It is a long and rigorous journey that tests every apprentice's patience, sensitivity, and technique.\n\nThe path begins with learning to identify tobacco leaves of different qualities, then gradually advances toward the precise art of rolling. Every step demands discipline and refinement. Only after passing strict evaluations can an artisan earn the title of Ninth-Dan Master and become a true inheritor of cigar craftsmanship.\n\nAt Conte, this title is more than a mark of skill. It represents responsibility, continuity, and respect for a craft built by generations. Each master carries the memory of the estate in their hands, transforming carefully selected tobacco leaves into cigars with balance, structure, and soul.",
+      "image": "/uploads/image-1778251158624-132071084.jpg",
+      "author": "Master Carlos",
+      "date": "2024-01-10",
+      "category": "People",
+      "tags": [
+        "master",
+        "heritage",
+        "craft"
+      ],
+      "isPublished": true
+    },
+    {
+      "id": "3",
+      "title": "The Birth Story of the Padrino Series",
+      "subtitle": "Recreating a legendary private blend from the 1940s",
+      "content": "The Padrino Series is one of Conte's signature creations, inspired by a private blend once crafted for Manhattan's influential circles in the 1940s. The series took years of research and hundreds of blending trials before the distinctive character of that era could be faithfully restored.\n\nEvery Padrino cigar carries more than eighty years of heritage. It is a union of quality, memory, and legend, created for those who value both refined flavor and the story behind the smoke.",
+      "image": "/uploads/image-1777988977700-373916833.jpg",
+      "author": "Conte Team",
+      "date": "2024-01-05",
+      "category": "Product",
+      "tags": [
+        "Padrino",
+        "history",
+        "legend"
+      ],
+      "isPublished": true
+    }
+  ]
+}

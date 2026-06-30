@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Preview | Conte Cigar</title>
+  <style>
+    :root {
+      --color-wine: #682023;
+      --color-gold: #c9a962;
+      --color-cream: #f8f5f0;
+      --color-text-dark: #2c2c2c;
+      --color-text-light: #666;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--color-cream);
+      color: var(--color-text-dark);
+      line-height: 1.6;
+    }
+    
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--color-wine);
+      color: var(--color-gold);
+      font-size: 1.5rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px;
+      background: var(--color-wine);
+      color: white;
+      border-radius: 8px;
+    }
+    
+    .header h1 {
+      font-size: 2.5rem;
+      color: var(--color-gold);
+      margin-bottom: 10px;
+    }
+    
+    .header .subtitle {
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .product-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+      margin: 40px 0;
+    }
+    
+    .product-image {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    
+    .product-image img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .product-info h2 {
+      font-size: 2rem;
+      color: var(--color-wine);
+      margin-bottom: 10px;
+    }
+    
+    .product-subtitle {
+      color: var(--color-gold);
+      font-style: italic;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+    
+    .product-description {
+      color: var(--color-text-light);
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+    
+    .product-specs, .flavor-profile {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .product-specs h3, .flavor-profile h3 {
+      color: var(--color-wine);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 1.1rem;
+      border-bottom: 2px solid var(--color-gold);
+      padding-bottom: 10px;
+    }
+    
+    .product-specs ul {
+      list-style: none;
+    }
+    
+    .product-specs li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(104, 32, 35, 0.1);
+      display: flex;
+      justify-content: space-between;
+    }
+    
+    .product-specs li:last-child {
+      border-bottom: none;
+    }
+    
+    .product-specs li strong {
+      color: var(--color-wine);
+      min-width: 100px;
+    }
+    
+    .product-specs li span {
+      color: var(--color-text-dark);
+      text-align: right;
+    }
+    
+    .flavor-profile p {
+      margin-bottom: 15px;
+      padding: 10px;
+      background: var(--color-cream);
+      border-radius: 4px;
+      border-left: 3px solid var(--color-gold);
+    }
+    
+    .flavor-profile p strong {
+      color: var(--color-wine);
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    .error-container {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .error-container h2 {
+      color: var(--color-wine);
+      margin-bottom: 20px;
+    }
+    
+    .error-container p {
+      color: var(--color-text-light);
+    }
+    
+    @media (max-width: 768px) {
+      .product-showcase {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .product-image img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="loading-container">
+    <p>Loading Product...</p>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+    
+    function getProductIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id');
+    }
+    
+    function renderProduct(product) {
+      return `
+        <div class="container">
+          <div class="header">
+            <h1>${product.name || 'Product'}</h1>
+            <div class="subtitle">${product.subtitle || ''}</div>
+          </div>
+          
+          <div class="product-showcase">
+            <div class="product-image">
+              <img src="${product.image || 'https://via.placeholder.com/600x500?text=No+Image'}" alt="${product.name}">
+            </div>
+            
+            <div class="product-info">
+              <h2>${product.name || 'Product'}</h2>
+              <div class="product-subtitle">${product.subtitle || ''}</div>
+              <p class="product-description">${product.description || 'No description available.'}</p>
+              
+              <div class="product-specs">
+                <h3>Specifications</h3>
+                <ul>
+                  <li><strong>Wrapper:</strong> <span>${product.specs?.wrapper || '-'}</span></li>
+                  <li><strong>Binder:</strong> <span>${product.specs?.binder || '-'}</span></li>
+                  <li><strong>Filler:</strong> <span>${product.specs?.filler || '-'}</span></li>
+                  <li><strong>Aging:</strong> <span>${product.specs?.aging || '-'}</span></li>
+                  <li><strong>Strength:</strong> <span>${product.specs?.strength || '-'}</span></li>
+                  <li><strong>Size:</strong> <span>${product.specs?.size || '-'}</span></li>
+                </ul>
+              </div>
+              
+              <div class="flavor-profile">
+                <h3>Flavor Profile</h3>
+                <p><strong>Opening:</strong> ${product.flavor?.opening || '-'}</p>
+                <p><strong>Mid:</strong> ${product.flavor?.mid || '-'}</p>
+                <p><strong>Finish:</strong> ${product.flavor?.finish || '-'}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function renderError(message) {
+      return `
+        <div class="container">
+          <div class="error-container">
+            <h2>Error</h2>
+            <p>${message}</p>
+          </div>
+        </div>
+      `;
+    }
+    
+    async function loadProduct() {
+      const app = document.getElementById('app');
+      const productId = getProductIdFromUrl();
+      
+      if (!productId) {
+        app.className = '';
+        app.innerHTML = renderError('No product ID provided. Please use: preview.html?id=product_id');
+        return;
+      }
+      
+      try {
+        const response = await fetch(`${API_BASE}/content/public/products/${productId}`);
+        
+        if (!response.ok) {
+          throw new Error('Product not found');
+        }
+        
+        const product = await response.json();
+        app.className = '';
+        app.innerHTML = renderProduct(product);
+        document.title = `${product.name} | Conte Cigar Preview`;
+      } catch (error) {
+        console.error('Error loading product:', error);
+        app.className = '';
+        app.innerHTML = renderError('Failed to load product. Please check if the product ID is correct.');
+      }
+    }
+    
+    loadProduct();
+  </script>
+</body>
+</html>

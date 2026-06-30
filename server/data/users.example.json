@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "password": "replace-with-bcrypt-password-hash",
+    "role": "admin",
+    "createdAt": "2026-06-30T00:00:00.000Z"
+  }
+]

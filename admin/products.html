@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理后台 - 产品管理</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; min-height: 100vh; display: flex; }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+        }
+        .sidebar .logo h1 { color: #c9a962; font-size: 20px; text-align: center; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .sidebar nav ul { list-style: none; }
+        .sidebar nav ul li { margin-bottom: 10px; }
+        .sidebar nav ul li a {
+            display: flex; align-items: center;
+            padding: 12px 15px; color: rgba(255,255,255,0.8);
+            text-decoration: none; border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar nav ul li a:hover { background: rgba(201,169,98,0.2); color: #c9a962; }
+        .sidebar nav ul li a.active { background: rgba(201,169,98,0.3); color: #c9a962; }
+        .sidebar .logout { position: absolute; bottom: 20px; width: calc(100% - 40px); }
+        .sidebar .logout button {
+            width: 100%; padding: 12px;
+            background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.5);
+            border-radius: 8px; color: #ef4444; cursor: pointer;
+        }
+
+        /* Main Content */
+        .main-content { flex: 1; margin-left: 250px; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .header h2 { color: #1a1a2e; }
+        .btn {
+            padding: 10px 20px; border: none; border-radius: 8px;
+            cursor: pointer; font-weight: 500; transition: all 0.3s;
+        }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; }
+        .btn:hover { transform: translateY(-2px); }
+
+        /* Table */
+        .table-container { background: #fff; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden; }
+        .table-container table { width: 100%; border-collapse: collapse; }
+        .table-container th, .table-container td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        .table-container th { background: #f8f9fa; color: #666; font-weight: 600; }
+        .table-container tr:hover { background: #f8f9fa; }
+
+        /* Actions */
+        .action-btns { display: flex; gap: 10px; }
+        .action-btn {
+            padding: 6px 12px; border: none; border-radius: 6px;
+            cursor: pointer; font-size: 12px; transition: all 0.3s;
+        }
+        .action-btn.edit { background: #ffc107; color: #1a1a2e; }
+        .action-btn.delete { background: #dc3545; color: #fff; }
+        .action-btn.copy { background: #28a745; color: #fff; }
+        .action-btn:hover { transform: scale(1.05); }
+
+        /* Modal */
+        .modal {
+            display: none; position: fixed; z-index: 1000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fff; margin: 5% auto;
+            padding: 20px; border-radius: 12px;
+            width: 90%; max-width: 600px;
+            position: relative;
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .close { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close:hover { color: #000; }
+
+        /* Preview Link */
+        .preview-link { color: #007bff; text-decoration: none; }
+        .preview-link:hover { text-decoration: underline; }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 20px; right: 20px;
+            padding: 15px 25px; border-radius: 8px;
+            color: #fff; font-weight: 500;
+            opacity: 0; transform: translateY(20px);
+            transition: all 0.3s; z-index: 1000;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.success { background: #28a745; }
+        .toast.error { background: #dc3545; }
+
+        /* Form */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; color: #666; margin-bottom: 5px; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 10px; border: 1px solid #ddd;
+            border-radius: 8px; font-size: 14px;
+        }
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .btn-group { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+        .btn-secondary { background: #6c757d; color: #fff; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo"><a href="dashboard.html" style="color: inherit; text-decoration: none;"><h1>CONTE CIGAR</h1></a></div>
+        <nav>
+            <ul>
+                <li><a href="dashboard.html"><i>📊</i> 仪表盘</a></li>
+                <li><a href="products.html" class="active"><i>📦</i> 产品管理</a></li>
+                <li><a href="blogs.html"><i>📝</i> 博客管理</a></li>
+                <li><a href="slides.html"><i>🎠</i> 轮播图管理</a></li>
+                <li><a href="heritage.html"><i>🏛️</i> 传承管理</a></li>
+                <li><a href="craft.html"><i>👨u200d🎨</i> 工艺管理</a></li>
+                <li><a href="images.html"><i>🖼️</i> 图片管理</a></li>
+                <li><a href="settings.html"><i>⚙️</i> 系统设置</a></li>
+            </ul>
+        </nav>
+        <div class="logout"><button id="logoutBtn"><i>🚪</i> 退出登录</button></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header">
+            <h2>产品管理</h2>
+            <button class="btn btn-primary" onclick="openAddModal()">➕ 添加产品</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>名称</th>
+                        <th>副标题</th>
+                        <th>强度</th>
+                        <th>预览链接</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="productTableBody">
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Add/Edit Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加产品</h3>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>产品ID</label>
+                    <input type="text" id="prodId" placeholder="例如: padrino">
+                </div>
+                <div class="form-group">
+                    <label>名称</label>
+                    <input type="text" id="prodName" required>
+                </div>
+                <div class="form-group">
+                    <label>副标题</label>
+                    <input type="text" id="prodSubtitle">
+                </div>
+                <div class="form-group">
+                    <label>描述</label>
+                    <textarea id="prodDescription"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>图片URL</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="prodImage" style="flex: 1;">
+                        <input type="file" id="prodImageUpload" accept="image/*" style="display: none;">
+                        <button type="button" class="btn btn-secondary" onclick="document.getElementById('prodImageUpload').click()" style="white-space: nowrap;">上传图片</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>强度</label>
+                    <select id="prodStrength">
+                        <option value="Mild">Mild</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Medium-Full">Medium-Full</option>
+                        <option value="Full">Full</option>
+                        <option value="Full-Bodied">Full-Bodied</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Wrapper</label>
+                    <input type="text" id="prodWrapper" placeholder="例如: Dominican Corojo">
+                </div>
+                <div class="form-group">
+                    <label>Binder</label>
+                    <input type="text" id="prodBinder" placeholder="例如: Dominican Habano">
+                </div>
+                <div class="form-group">
+                    <label>Filler</label>
+                    <input type="text" id="prodfiller" placeholder="例如: Dominican Ligero">
+                </div>
+                <div class="form-group">
+                    <label>Aging</label>
+                    <input type="text" id="prodAging" placeholder="例如: 15+ years">
+                </div>
+                <div class="form-group">
+                    <label>Size</label>
+                    <input type="text" id="prodSize" placeholder="例如: Robusto 5">
+                </div>
+                <div class="form-group">
+                    <label>Flavor - Opening</label>
+                    <input type="text" id="prodFlavorOpening" placeholder="例如: Bold, spicy, with hints of black pepper">
+                </div>
+                <div class="form-group">
+                    <label>Flavor - Mid</label>
+                    <input type="text" id="prodFlavorMid" placeholder="例如: Creamy sweetness, cedar, and roasted nuts">
+                </div>
+                <div class="form-group">
+                    <label>Flavor - Finish</label>
+                    <input type="text" id="prodFlavorFinish" placeholder="例如: Dark chocolate, aged oak, leather">
+                </div>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        const token = localStorage.getItem('access_token');
+        
+        if (!token) { window.location.href = 'login.html'; }
+        
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('access_token');
+            window.location.href = 'login.html';
+        });
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        async function copyUrl(url) {
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('链接已复制到剪贴板');
+            } catch (err) {
+                showToast('复制失败，请手动复制', 'error');
+            }
+        }
+
+        document.getElementById('prodImageUpload').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            try {
+                const response = await fetch(`${API_BASE}/upload/image`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` },
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    document.getElementById('prodImage').value = result.imageUrl;
+                    showToast('图片上传成功！');
+                } else {
+                    showToast('图片上传失败，请重试', 'error');
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                showToast('图片上传失败，请重试', 'error');
+            }
+        });
+
+        async function loadProducts() {
+            const response = await fetch(`${API_BASE}/content/products`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const products = await response.json();
+            const tbody = document.getElementById('productTableBody');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>${p.id}</td>
+                    <td>${p.name}</td>
+                    <td>${p.subtitle || '-'}</td>
+                    <td>${p.specs?.strength || '-'}</td>
+                    <td><a href="preview.html?id=${p.id}" target="_blank" class="preview-link">预览</a></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn copy" onclick="copyUrl('${window.location.origin}/ingo/preview.html?id=${p.id}')" title="复制链接">复制</button>
+                            <button class="action-btn edit" onclick="openEditModal('${p.id}')">编辑</button>
+                            <button class="action-btn delete" onclick="deleteProduct('${p.id}')">删除</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = '添加产品';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        async function openEditModal(id) {
+            const response = await fetch(`${API_BASE}/content/products/${id}`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const product = await response.json();
+            document.getElementById('modalTitle').textContent = '编辑产品';
+            document.getElementById('productId').value = product.id;
+            document.getElementById('prodId').value = product.id;
+            document.getElementById('prodName').value = product.name;
+            document.getElementById('prodSubtitle').value = product.subtitle || '';
+            document.getElementById('prodDescription').value = product.description || '';
+            document.getElementById('prodImage').value = product.image || '';
+            document.getElementById('prodStrength').value = product.specs?.strength || 'Medium';
+            document.getElementById('prodWrapper').value = product.specs?.wrapper || '';
+            document.getElementById('prodBinder').value = product.specs?.binder || '';
+            document.getElementById('prodfiller').value = product.specs?.filler || '';
+            document.getElementById('prodAging').value = product.specs?.aging || '';
+            document.getElementById('prodSize').value = product.specs?.size || '';
+            document.getElementById('prodFlavorOpening').value = product.flavor?.opening || '';
+            document.getElementById('prodFlavorMid').value = product.flavor?.mid || '';
+            document.getElementById('prodFlavorFinish').value = product.flavor?.finish || '';
+            document.getElementById('productModal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('productId').value;
+            const data = {
+                id: document.getElementById('prodId').value,
+                name: document.getElementById('prodName').value,
+                subtitle: document.getElementById('prodSubtitle').value,
+                description: document.getElementById('prodDescription').value,
+                image: document.getElementById('prodImage').value,
+                specs: {
+                    strength: document.getElementById('prodStrength').value,
+                    wrapper: document.getElementById('prodWrapper').value,
+                    binder: document.getElementById('prodBinder').value,
+                    filler: document.getElementById('prodfiller').value,
+                    aging: document.getElementById('prodAging').value,
+                    size: document.getElementById('prodSize').value
+                },
+                flavor: {
+                    opening: document.getElementById('prodFlavorOpening').value,
+                    mid: document.getElementById('prodFlavorMid').value,
+                    finish: document.getElementById('prodFlavorFinish').value
+                }
+            };
+
+            const url = id ? `${API_BASE}/content/products/${id}` : `${API_BASE}/content/products`;
+            const method = id ? 'PUT' : 'POST';
+
+            const response = await fetch(url, {
+                method, headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (response.ok) {
+                closeModal();
+                loadProducts();
+            }
+        });
+
+        async function deleteProduct(id) {
+            if (!confirm('确定要删除这个产品吗？')) return;
+            const response = await fetch(`${API_BASE}/content/products/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            if (response.ok) loadProducts();
+        }
+
+        window.onclick = (e) => {
+            if (e.target == document.getElementById('productModal')) closeModal();
+        };
+
+        loadProducts();
+    </script>
+</body>
+</html>

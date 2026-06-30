@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collections | Conte Cigar</title>
+  <meta name="description" content="Explore the legendary collections of Conte Cigar - The Padrino Series and The Reserva Series.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--color-wine);
+      color: var(--color-gold);
+      font-size: 1.5rem;
+    }
+    .product-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin: 60px 0;
+    }
+    .product-showcase .product-image {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    }
+    .product-showcase .product-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+    .product-showcase .product-info h3 {
+      font-size: 1.8rem;
+      color: var(--color-wine);
+      margin-bottom: 10px;
+    }
+    .product-subtitle {
+      color: var(--color-gold);
+      font-style: italic;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    .product-showcase .product-info p {
+      color: var(--color-text-light);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+    .product-specs, .flavor-profile {
+      background: var(--color-cream);
+      padding: 25px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .product-specs h4, .flavor-profile h4 {
+      color: var(--color-wine);
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .product-specs ul {
+      list-style: none;
+    }
+    .product-specs li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(104, 32, 35, 0.1);
+    }
+    .product-specs li:last-child {
+      border-bottom: none;
+    }
+    .flavor-profile p {
+      margin-bottom: 10px;
+    }
+    .comparison-table {
+      overflow-x: auto;
+    }
+    .comparison-table table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .comparison-table th, .comparison-table td {
+      padding: 20px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    .comparison-table th {
+      background: var(--color-wine);
+      color: var(--color-gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .comparison-table td {
+      color: var(--color-text-dark);
+    }
+    @media (max-width: 768px) {
+      .product-showcase {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-container">
+    <p>Loading Collections...</p>
+  </div>
+
+  <div id="content" style="display: none;">
+    <header>
+      <nav>
+        <div class="logo">
+          <a href="index.html" aria-label="Go to homepage">
+            <img id="siteLogo" src="" alt="Conte Cigar Logo">
+          </a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+          <li><a href="craft.html">Craft</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </nav>
+    </header>
+
+    <section class="page-hero" id="collectionsHero">
+      <div class="page-hero-content">
+        <h1>Collections</h1>
+        <p class="tagline">Legendary Series</p>
+      </div>
+    </section>
+
+    <section id="products" class="collections-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Collections</h2>
+          <div class="section-divider"></div>
+          <p>Discover the legendary series</p>
+        </div>
+
+        <div id="productsContainer"></div>
+      </div>
+    </section>
+
+    <section style="background: linear-gradient(180deg, var(--color-wine-dark) 0%, var(--color-wine) 100%); padding: 100px 0;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Series Comparison</h2>
+          <div class="section-divider"></div>
+          <p>Find Your Perfect Conte</p>
+        </div>
+
+        <div class="comparison-table">
+          <table>
+            <thead>
+              <tr id="comparisonHeader">
+                <th>Characteristic</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: var(--color-cream); padding: 100px 0; text-align: center;">
+      <div class="container">
+        <h2 style="font-size: 2.5rem; color: var(--color-wine); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 4px;">
+          Experience Conte Excellence
+        </h2>
+        <p style="color: var(--color-text-light); font-size: 1.2rem; margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">
+          Begin your Conte journey. Contact us to explore our product collections.
+        </p>
+        <a href="contact.html" class="collection-btn">Contact Us</a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Conte Cigar</h4>
+          <p id="footerTagline">The Light of Power, The Weight of Responsibility</p>
+          <p>Since 1940</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="heritage.html">Heritage</a>
+          <a href="craft.html">Craft</a>
+          <a href="collections.html">Collections</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Collections</h4>
+          <div id="footerCollectionsLinks"></div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p id="footerContact">La Romana, Dominican Republic</p>
+          <p id="footerEmail">info@contecigar.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Conte Cigar. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+
+    const fallbackData = {
+      site: {
+        tagline: 'The Light of Power, The Weight of Responsibility'
+      },
+      images: {
+        logo: 'https://images.unsplash.com/photo-1562601579-599dec564e06?w=200&h=200&fit=crop',
+        collectionsHero: 'https://images.unsplash.com/photo-1571607388263-1044f9ea01dd?w=1920&q=80'
+      },
+      products: [
+        {
+          id: 'padrino',
+          name: 'Padrino Series',
+          subtitle: 'The Padrino Series - Legend Reborn',
+          description: 'The Padrino Series is our pinnacle creation - a perfect recreation of the private formula crafted for distinguished clients in 1940s Manhattan.',
+          image: 'https://images.unsplash.com/photo-1587015990127-424b954e38b5?w=800&q=80',
+          specs: {
+            wrapper: 'Dominican Corojo',
+            binder: 'Dominican Habano',
+            filler: 'Dominican Ligero',
+            aging: 'Over 10 years',
+            strength: 'Medium-Full',
+            size: 'Robusto 5.5"'
+          },
+          flavor: {
+            opening: 'Rich, spicy with hints of black pepper',
+            mid: 'Creamy sweetness, cedar and roasted nuts',
+            finish: 'Dark chocolate, aged oak, leather'
+          }
+        },
+        {
+          id: 'reserva',
+          name: 'Reserva Series',
+          subtitle: 'The Reserva Series - Ultimate Private Reserve',
+          description: 'The Reserva Series represents our ultimate pursuit of perfection, crafted for those seeking the most profound and rich experience.',
+          image: 'https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=800&q=80',
+          specs: {
+            wrapper: 'Dominican Oscuro',
+            binder: 'Dominican Criollo',
+            filler: 'Dominican Piloto Cubano',
+            aging: 'Over 15 years',
+            strength: 'Full',
+            size: 'Churchill 7"'
+          },
+          flavor: {
+            opening: 'Earthy notes, espresso, dried fruit',
+            mid: 'Rich caramel, cinnamon, dark roasted coffee',
+            finish: 'Vanilla bean, aged tobacco, molasses'
+          }
+        },
+        {
+          id: 'limited',
+          name: 'Edición Limitada',
+          subtitle: 'Limited Edition - Rare & Exclusive',
+          description: 'Our Edición Limitada represents the pinnacle of Conte craftsmanship. Each year, only 200 hand-numbered boxes are produced.',
+          image: 'https://images.unsplash.com/photo-1551029506-0807df4e2031?w=800&q=80',
+          specs: {
+            wrapper: 'Ecuadorian Habano',
+            binder: 'Dominican San Andrés',
+            filler: 'Dominican & Nicaraguan',
+            aging: 'Over 21 years',
+            strength: 'Full-Bodied',
+            size: 'Perfecto Round'
+          },
+          flavor: {
+            opening: 'Blackcurrant, dark chocolate, black pepper',
+            mid: 'Orange zest, nutmeg, leather',
+            finish: 'Oak, clove, lingering sweetness'
+          }
+        }
+      ],
+      contact: {
+        headquarters: 'La Romana, Dominican Republic',
+        email: 'info@contecigar.com'
+      }
+    };
+
+    function makeAbsoluteUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('http://') || url.startsWith('https://')) return url;
+      if (url.startsWith('//')) return 'https:' + url;
+      if (url.startsWith('/')) {
+        return window.location.origin + url;
+      }
+      return url;
+    }
+
+    function productAnchor(product) {
+      return encodeURIComponent(product?.id || '');
+    }
+
+    async function loadContent() {
+      let data = fallbackData;
+      
+      try {
+        const response = await fetch(`${API_BASE}/content/public`);
+        if (response.ok) {
+          data = await response.json();
+        }
+      } catch (err) {
+        console.warn('API unavailable, using fallback data:', err);
+      }
+
+      document.getElementById('siteLogo').src = makeAbsoluteUrl(data.images?.logo) || fallbackData.images.logo;
+
+      const productCarousel = data.images?.carousel?.product;
+      if (productCarousel && productCarousel.length > 0) {
+        document.getElementById('collectionsHero').style.backgroundImage = 'url(' + makeAbsoluteUrl(productCarousel[0].image) + ')';
+      } else {
+        document.getElementById('collectionsHero').style.backgroundImage = 'url(' + fallbackData.images.collectionsHero + ')';
+      }
+
+      const products = data.products || fallbackData.products;
+      renderProducts(products);
+      renderComparisonTable(products);
+      renderFooterCollectionsLinks(products);
+
+      document.getElementById('footerTagline').textContent = data.site?.tagline || fallbackData.site.tagline;
+      document.getElementById('footerContact').textContent = data.contact?.headquarters || fallbackData.contact.headquarters;
+      document.getElementById('footerEmail').textContent = data.contact?.email || fallbackData.contact.email;
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    }
+
+    function renderProducts(products) {
+      const container = document.getElementById('productsContainer');
+      if (!container) return;
+
+      container.innerHTML = products.map((product, index) => {
+        const isReverse = index % 2 === 1;
+        const sectionClass = index === 0 ? 'collections-section' : 'craft-section';
+        return `
+          <section id="${productAnchor(product)}" class="${sectionClass}" style="margin-top: ${index > 0 ? '80px' : '0'}">
+            <div class="container">
+              <div class="section-title">
+                <h2>${product.name || 'Product ' + (index + 1)}</h2>
+                <div class="section-divider"></div>
+                <p>${product.subtitle || ''}</p>
+              </div>
+              <div class="product-showcase" style="${isReverse ? 'flex-direction: row-reverse;' : ''}">
+                <div class="product-image">
+                  <img src="${makeAbsoluteUrl(product.image) || fallbackData.products[0]?.image}" alt="${product.name}">
+                </div>
+                <div class="product-info">
+                  <h3>${product.name || 'Product ' + (index + 1)}</h3>
+                  <p class="product-subtitle">${product.subtitle || ''}</p>
+                  <p>${product.description || ''}</p>
+                  <div class="product-specs">
+                    <h4>Specifications</h4>
+                    <ul>
+                      <li><strong>Wrapper:</strong> ${product.specs?.wrapper || '-'}</li>
+                      <li><strong>Binder:</strong> ${product.specs?.binder || '-'}</li>
+                      <li><strong>Filler:</strong> ${product.specs?.filler || '-'}</li>
+                      <li><strong>Aging:</strong> ${product.specs?.aging || '-'}</li>
+                      <li><strong>Strength:</strong> ${product.specs?.strength || '-'}</li>
+                      <li><strong>Size:</strong> ${product.specs?.size || '-'}</li>
+                    </ul>
+                  </div>
+                  <div class="flavor-profile">
+                    <h4>Flavor Profile</h4>
+                    <p><strong>Opening:</strong> ${product.flavor?.opening || '-'}</p>
+                    <p><strong>Mid:</strong> ${product.flavor?.mid || '-'}</p>
+                    <p><strong>Finish:</strong> ${product.flavor?.finish || '-'}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join('');
+    }
+
+    function renderComparisonTable(products) {
+      const comparisonHeader = document.getElementById('comparisonHeader');
+      const comparisonBody = document.getElementById('comparisonBody');
+      if (!comparisonHeader || !comparisonBody) return;
+
+      const headerCells = products.map(p => `<th>${p.name || 'Product'}</th>`).join('');
+      comparisonHeader.innerHTML = `<th>Characteristic</th>${headerCells}`;
+
+      const rows = [
+        { label: 'Aging Time', key: 'aging', fallback: ['10+ years', '15+ years', '18+ years'] },
+        { label: 'Strength', key: 'strength', fallback: ['Medium-Full', 'Full', 'Extra Full'] },
+        { label: 'Wrapper', key: 'wrapper', fallback: ['Corojo', 'Oscuro', 'Habano'], split: true }
+      ];
+
+      comparisonBody.innerHTML = rows.map(row => {
+        const cells = products.map((product, index) => {
+          let value = product.specs?.[row.key] || row.fallback[index] || '-';
+          if (row.split) {
+            value = value.split(' ')[0];
+          }
+          return `<td>${value}</td>`;
+        }).join('');
+        return `<tr><td>${row.label}</td>${cells}</tr>`;
+      }).join('');
+    }
+
+    function renderFooterCollectionsLinks(products) {
+      const container = document.getElementById('footerCollectionsLinks');
+      if (!container) return;
+
+      container.innerHTML = products.map(p =>
+        `<a href="collections.html#${productAnchor(p)}">${p.name || 'Product'}</a>`
+      ).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadContent);
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>

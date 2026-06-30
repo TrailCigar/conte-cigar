@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conte Cigar | Official Website</title>
+  <meta name="description" content="Conte Cigar - Premium handcrafted cigars since 1940. Experience the pinnacle of cigar craftsmanship.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .loading-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: var(--color-wine);
+      color: var(--color-gold);
+      font-size: 1.5rem;
+    }
+    .hero {
+      background-image: url('') var(--color-wine);
+      background-size: cover;
+      background-position: center;
+    }
+    .intro-visual {
+      background: var(--color-wine);
+    }
+    .collection-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="loading-container">
+    <p>Loading Conte Cigar...</p>
+  </div>
+
+  <div id="content" style="display: none;">
+    <header>
+      <nav>
+        <div class="logo">
+          <a href="index.html" aria-label="Go to homepage">
+            <img id="siteLogo" src="" alt="Conte Cigar Logo">
+          </a>
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+          <li><a href="craft.html">Craft</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+      </nav>
+    </header>
+
+    <section class="hero-carousel" id="heroCarousel">
+      <div class="carousel-container">
+        <div class="carousel-track" id="carouselTrack">
+        </div>
+        
+        <button class="carousel-prev" id="carouselPrev" aria-label="Previous">‹</button>
+        <button class="carousel-next" id="carouselNext" aria-label="Next">›</button>
+        
+        <div class="carousel-indicators" id="carouselIndicators">
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <div class="intro-content">
+        <div class="intro-text">
+          <h3 id="introTitle">The Light of Power, The Weight of Responsibility</h3>
+          <p id="introDesc1">1940s Manhattan, in a private study behind the bustling city, the Conte family crafted unique tributes for elite families. Each cigar carries the trust and commitment between families.</p>
+          <p id="introDesc2">In 1990, the family returned to the golden fields of the Dominican Republic, acquiring fertile estates in La Romana Province, achieving "absolute control" from seed to finished cigar.</p>
+          <p id="introDesc3">Today, Conte Cigar continues to uphold the belief of "The Light of Power, The Weight of Responsibility" - every cigar carries over 80 years of wisdom and experience.</p>
+        </div>
+        <div class="intro-visual" id="introVisual">
+          <img id="introVisualImg" src="" alt="Cigar Craft">
+        </div>
+      </div>
+    </section>
+
+    <section class="product-banner" id="productBannerSection" style="display: none;">
+      <div class="product-banner-content">
+        <div class="product-banner-text">
+          <h2 id="productBannerTitle">Our Collections</h2>
+          <p id="productBannerSubtitle">Discover the legendary series</p>
+          <a href="collections.html" class="collection-btn">Explore All Products</a>
+        </div>
+        <div class="product-banner-image">
+          <img id="productBannerImage" src="" alt="Product Banner">
+        </div>
+      </div>
+    </section>
+
+    <section class="collections-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Collections</h2>
+          <div class="section-divider"></div>
+          <p>Legendary Series, Supreme Selection</p>
+        </div>
+
+        <div class="collections-grid">
+          <div class="collection-card">
+            <img id="padrinoPreviewImage" src="" alt="Padrino Series">
+            <div class="collection-card-content">
+              <h3 id="padrinoPreviewName">The Padrino Series</h3>
+              <p class="subtitle" id="padrinoPreviewSubtitle">The Padrino Series</p>
+              <p id="padrinoPreviewDesc"></p>
+              <a href="collections.html#padrino" class="collection-btn">Explore Padrino Series</a>
+            </div>
+          </div>
+
+          <div class="collection-card">
+            <img id="reservaPreviewImage" src="" alt="Reserva Series">
+            <div class="collection-card-content">
+              <h3 id="reservaPreviewName">The Reserva Series</h3>
+              <p class="subtitle" id="reservaPreviewSubtitle">The Reserva Series</p>
+              <p id="reservaPreviewDesc"></p>
+              <a href="collections.html#reserva" class="collection-btn">Explore Reserva Series</a>
+            </div>
+          </div>
+
+          <div class="collection-card">
+            <img id="limitedPreviewImage" src="" alt="Edición Limitada">
+            <div class="collection-card-content">
+              <h3 id="limitedPreviewName">Edición Limitada</h3>
+              <p class="subtitle" id="limitedPreviewSubtitle">Limited Edition</p>
+              <p id="limitedPreviewDesc"></p>
+              <a href="collections.html#limited" class="collection-btn">Explore Limited Edition</a>
+            </div>
+          </div>
+
+          <div class="collection-card">
+            <img id="specialPreviewImage" src="" alt="Fourth Product">
+            <div class="collection-card-content">
+              <h3 id="specialPreviewName">Fourth Product</h3>
+              <p class="subtitle" id="specialPreviewSubtitle">Featured Product</p>
+              <p id="specialPreviewDesc"></p>
+              <a href="collections.html" class="collection-btn" id="specialPreviewLink">Explore Product</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="heritage-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Brand Heritage</h2>
+          <div class="section-divider"></div>
+          <p>A legendary journey from shadow to sunlight</p>
+        </div>
+
+        <div class="heritage-intro">
+          <p id="heritageIntro">From private studies in Manhattan to sunny estates in the Dominican Republic, the Conte story is an eternal legend of heritage, responsibility, and ultimate quality.</p>
+        </div>
+
+        <div style="text-align: center;">
+          <a href="heritage.html" class="collection-btn">Read the Full Story</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Craft Philosophy</h2>
+          <div class="section-divider"></div>
+          <p>The art of mastering earth and time</p>
+        </div>
+
+        <div class="craft-grid">
+          <div class="craft-card">
+            <h3 id="craftPreview1Title">Ninth-Dan Master Craft</h3>
+            <p id="craftPreview1Desc">At Conte, roller training is a rigorous fifteen-year journey. Our masters undergo intensive apprenticeship.</p>
+          </div>
+
+          <div class="craft-card">
+            <h3 id="craftPreview2Title">The Gift of Dominican Soil</h3>
+            <p id="craftPreview2Desc">Conte's roots run deep in the fertile red soil of the Dominican Republic.</p>
+          </div>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-item">
+            <h4>Power is Armor</h4>
+            <p>The intense spice of the first stage represents the courage to protect the family. This is Conte's understanding of power - not oppression, but protection.</p>
+          </div>
+
+          <div class="philosophy-item">
+            <h4>Responsibility is Foundation</h4>
+            <p>The rich sweetness of the mid-to-late stage represents deep care and shelter for the family. This is Conte's commitment - quality and responsibility that age beautifully.</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+          <a href="craft.html" class="collection-btn">Learn More About Our Craft</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Conte Cigar</h4>
+          <p id="footerTagline">The Light of Power, The Weight of Responsibility</p>
+          <p>Since 1940</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="heritage.html">Heritage</a>
+          <a href="craft.html">Craft</a>
+          <a href="collections.html">Collections</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Collections</h4>
+          <a href="collections.html#padrino">Padrino Series</a>
+          <a href="collections.html#reserva">Reserva Series</a>
+          <a href="collections.html#limited">Edición Limitada</a>
+          <a href="collections.html" id="footerSpecialLink">Featured Product</a>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact Us</h4>
+          <p id="footerContact">La Romana, Dominican Republic</p>
+          <p id="footerEmail">info@contecigar.com</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Conte Cigar. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const API_BASE = '/api';
+    let currentSlide = 0;
+    let slides = [];
+    let carouselInterval = null;
+
+    function initCarousel() {
+      const prevBtn = document.getElementById('carouselPrev');
+      const nextBtn = document.getElementById('carouselNext');
+      
+      prevBtn.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+      });
+      
+      nextBtn.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+      });
+
+      startAutoPlay();
+
+      const track = document.getElementById('carouselTrack');
+      track.addEventListener('mouseenter', stopAutoPlay);
+      track.addEventListener('mouseleave', startAutoPlay);
+    }
+
+    function createCarouselSlides(carouselData) {
+      const track = document.getElementById('carouselTrack');
+      const indicators = document.getElementById('carouselIndicators');
+      
+      track.innerHTML = '';
+      indicators.innerHTML = '';
+      
+      slides = carouselData || [];
+      
+      if (slides.length === 0) {
+        slides = [{
+          id: 1,
+          image: 'https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=1920&q=80',
+          title: 'Conte Cigar',
+          subtitle: 'Since 1940',
+          buttonText: 'Explore Collections',
+          buttonLink: '#products'
+        }];
+      }
+      
+      slides.forEach((slide, index) => {
+        const slideElement = document.createElement('div');
+        slideElement.className = 'carousel-slide';
+        slideElement.style.backgroundImage = `url(${slide.image})`;
+        slideElement.innerHTML = `
+          <div class="carousel-content">
+            <h1>${slide.title}</h1>
+            <p class="subtitle">${slide.subtitle}</p>
+            <a href="${slide.buttonLink}" class="carousel-btn">${slide.buttonText}</a>
+          </div>
+        `;
+        track.appendChild(slideElement);
+        
+        const indicator = document.createElement('button');
+        indicator.className = `carousel-indicator ${index === 0 ? 'active' : ''}`;
+        indicator.setAttribute('data-index', index);
+        indicator.addEventListener('click', () => goToSlide(index));
+        indicators.appendChild(indicator);
+      });
+      
+      initCarousel();
+    }
+
+    function goToSlide(index) {
+      if (slides.length === 0) return;
+      
+      if (index < 0) {
+        currentSlide = slides.length - 1;
+      } else if (index >= slides.length) {
+        currentSlide = 0;
+      } else {
+        currentSlide = index;
+      }
+      
+      const track = document.getElementById('carouselTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      
+      const indicators = document.querySelectorAll('.carousel-indicator');
+      indicators.forEach((indicator, i) => {
+        indicator.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      carouselInterval = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+    }
+
+    function stopAutoPlay() {
+      if (carouselInterval) {
+        clearInterval(carouselInterval);
+        carouselInterval = null;
+      }
+    }
+
+    const fallbackData = {
+      site: {
+        title: 'Conte Cigar',
+        tagline: 'The Light of Power, The Weight of Responsibility',
+        description: 'Premium handcrafted cigars since 1940'
+      },
+      images: {
+        logo: 'https://images.unsplash.com/photo-1562601579-599dec564e06?w=200&h=200&fit=crop',
+        carousel: [
+          {
+            id: 1,
+            image: 'https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?w=1920&q=80',
+            title: 'Padrino Series',
+            subtitle: 'Legend Reborn',
+            buttonText: 'Explore Collections',
+            buttonLink: '#products'
+          },
+          {
+            id: 2,
+            image: 'https://images.unsplash.com/photo-1515974256630-1264ee3b3e0f?w=1920&q=80',
+            title: 'Brand Heritage',
+            subtitle: 'Since 1940',
+            buttonText: 'Explore Story',
+            buttonLink: 'heritage.html'
+          },
+          {
+            id: 3,
+            image: 'https://images.unsplash.com/photo-1523443229934-c8a1e4fc4f90?w=1920&q=80',
+            title: 'Master Craft',
+            subtitle: 'Fifteen Years of Training',
+            buttonText: 'Learn More',
+            buttonLink: 'craft.html'
+          }
+        ],
+        introVisual: 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=800&q=80'
+      },
+      homeIntro: {
+        title: 'The Light of Power, The Weight of Responsibility',
+        paragraph1: '1940s Manhattan, in a private study behind the bustling city, the Conte family crafted unique tributes for elite families. Each cigar carries the trust and commitment between families.',
+        paragraph2: 'In 1990, the family returned to the golden fields of the Dominican Republic, acquiring fertile estates in La Romana Province, achieving "absolute control" from seed to finished cigar.',
+        paragraph3: 'Today, Conte Cigar continues to uphold the belief of "The Light of Power, The Weight of Responsibility" - every cigar carries over 80 years of wisdom and experience.'
+      },
+      products: [
+        {
+          id: 'padrino',
+          name: 'Padrino Series',
+          subtitle: 'The Padrino Series - Legend Reborn',
+          description: 'The Padrino Series is our pinnacle creation - a perfect recreation of the private formula crafted for distinguished clients in 1940s Manhattan.',
+          image: 'https://images.unsplash.com/photo-1587015990127-424b954e38b5?w=800&q=80'
+        },
+        {
+          id: 'reserva',
+          name: 'Reserva Series',
+          subtitle: 'The Reserva Series - Ultimate Private Reserve',
+          description: 'The Reserva Series represents our ultimate pursuit of perfection, crafted for those seeking the most profound and rich experience.',
+          image: 'https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=800&q=80'
+        },
+        {
+          id: 'limited',
+          name: 'Edición Limitada',
+          subtitle: 'Edición Limitada - Rare & Exclusive',
+          description: 'Our Edición Limitada represents the pinnacle of Conte craftsmanship. Each year, only 200 hand-numbered boxes are produced with 18+ years of aging.',
+          image: 'https://images.unsplash.com/photo-1571645664824-d8f829960534?w=800&q=80'
+        },
+        {
+          id: '333',
+          name: 'Special Edition',
+          subtitle: 'Special Edition - Exclusive Release',
+          description: 'Our Special Edition features rare tobaccos from select Dominican farms, offering an exceptional smoking experience.',
+          image: 'https://images.unsplash.com/photo-1517732306149-e8f829eb588a?w=800&q=80'
+        }
+      ],
+      heritage: {
+        intro: 'From a private study in Manhattan to the sunny estates of the Dominican Republic, the story of Conte is an eternal legend of heritage, responsibility, and ultimate quality.'
+      },
+      craft: {
+        sections: [
+          {
+            title: 'The Gift of Dominican Soil',
+            content: 'Conte\'s roots run deep in the fertile red soil of the Dominican Republic.'
+          },
+          {
+            title: 'Ninth-Dan Master Craft',
+            content: 'At Conte, roller training is a rigorous fifteen-year journey. Our masters undergo intensive apprenticeship.'
+          }
+        ]
+      },
+      contact: {
+        headquarters: 'La Romana, Dominican Republic',
+        email: 'info@contecigar.com'
+      }
+    };
+
+    function makeAbsoluteUrl(url) {
+      if (!url) return '';
+      if (url.startsWith('http://') || url.startsWith('https://')) return url;
+      if (url.startsWith('//')) return 'https:' + url;
+      if (url.startsWith('/')) {
+        return window.location.origin + url;
+      }
+      return url;
+    }
+
+    async function loadContent() {
+      let data = fallbackData;
+      
+      try {
+        const response = await fetch(`${API_BASE}/content/public`);
+        if (response.ok) {
+          data = await response.json();
+        }
+      } catch (err) {
+        console.warn('API not available, using local data:', err);
+      }
+
+      document.getElementById('siteLogo').src = makeAbsoluteUrl(data.images?.logo) || fallbackData.images.logo;
+
+      const carouselData = data.images?.carousel?.home || fallbackData.images.carousel;
+      if (carouselData) {
+        carouselData.forEach(slide => {
+          slide.image = makeAbsoluteUrl(slide.image);
+        });
+      }
+      createCarouselSlides(carouselData);
+
+      const homeIntro = data.homeIntro || fallbackData.homeIntro;
+      document.getElementById('introTitle').textContent = homeIntro.title || fallbackData.homeIntro.title;
+      document.getElementById('introDesc1').textContent = homeIntro.paragraph1 || fallbackData.homeIntro.paragraph1;
+      document.getElementById('introDesc2').textContent = homeIntro.paragraph2 || fallbackData.homeIntro.paragraph2;
+      document.getElementById('introDesc3').textContent = homeIntro.paragraph3 || fallbackData.homeIntro.paragraph3;
+
+      const introVisualImg = document.getElementById('introVisualImg');
+      introVisualImg.onerror = () => {
+        introVisualImg.onerror = null;
+        introVisualImg.src = fallbackData.images.introVisual;
+      };
+      introVisualImg.src = makeAbsoluteUrl(data.images?.introVisual) || fallbackData.images.introVisual;
+
+      const productCarousel = data.images?.carousel?.product;
+      if (productCarousel && productCarousel.length > 0) {
+        const firstProductSlide = productCarousel[0];
+        document.getElementById('productBannerImage').src = makeAbsoluteUrl(firstProductSlide.image);
+        if (firstProductSlide.title) {
+          document.getElementById('productBannerTitle').textContent = firstProductSlide.title;
+        }
+        if (firstProductSlide.subtitle) {
+          document.getElementById('productBannerSubtitle').textContent = firstProductSlide.subtitle;
+        }
+        document.getElementById('productBannerSection').style.display = 'block';
+      }
+
+      const padrino = data.products?.find(p => p.id === 'padrino') || {};
+      document.getElementById('padrinoPreviewImage').src = makeAbsoluteUrl(padrino.image) || fallbackData.products[0].image;
+      document.getElementById('padrinoPreviewName').textContent = padrino.name || fallbackData.products[0].name;
+      document.getElementById('padrinoPreviewSubtitle').textContent = padrino.subtitle || fallbackData.products[0].subtitle;
+      document.getElementById('padrinoPreviewDesc').textContent = padrino.description ? padrino.description.substring(0, 150) + '...' : fallbackData.products[0].description.substring(0, 150) + '...';
+
+      const reserva = data.products?.find(p => p.id === 'reserva') || {};
+      document.getElementById('reservaPreviewImage').src = makeAbsoluteUrl(reserva.image) || fallbackData.products[1].image;
+      document.getElementById('reservaPreviewName').textContent = reserva.name || fallbackData.products[1].name;
+      document.getElementById('reservaPreviewSubtitle').textContent = reserva.subtitle || fallbackData.products[1].subtitle;
+      document.getElementById('reservaPreviewDesc').textContent = reserva.description ? reserva.description.substring(0, 150) + '...' : fallbackData.products[1].description.substring(0, 150) + '...';
+
+      const limited = data.products?.find(p => p.id === 'limited') || {};
+      document.getElementById('limitedPreviewImage').src = makeAbsoluteUrl(limited.image) || fallbackData.products[2].image;
+      document.getElementById('limitedPreviewName').textContent = limited.name || fallbackData.products[2].name;
+      document.getElementById('limitedPreviewSubtitle').textContent = limited.subtitle || fallbackData.products[2].subtitle;
+      document.getElementById('limitedPreviewDesc').textContent = limited.description ? limited.description.substring(0, 150) + '...' : fallbackData.products[2].description.substring(0, 150) + '...';
+
+      const special = data.products?.[3] || fallbackData.products[3] || {};
+      const specialName = special.name || 'Fourth Product';
+      const specialId = special.id || '';
+      const specialLink = specialId ? `collections.html#${encodeURIComponent(specialId)}` : 'collections.html';
+      document.getElementById('specialPreviewImage').src = makeAbsoluteUrl(special.image) || fallbackData.products[3].image;
+      document.getElementById('specialPreviewImage').alt = specialName;
+      document.getElementById('specialPreviewName').textContent = specialName;
+      document.getElementById('specialPreviewSubtitle').textContent = special.subtitle || fallbackData.products[3].subtitle;
+      document.getElementById('specialPreviewDesc').textContent = special.description ? special.description.substring(0, 150) + '...' : fallbackData.products[3].description.substring(0, 150) + '...';
+      document.getElementById('specialPreviewLink').href = specialLink;
+      document.getElementById('specialPreviewLink').textContent = `Explore ${specialName}`;
+      document.getElementById('footerSpecialLink').href = specialLink;
+      document.getElementById('footerSpecialLink').textContent = specialName;
+
+      if (data.heritage && data.heritage.intro) {
+        document.getElementById('heritageIntro').textContent = data.heritage.intro;
+      } else {
+        document.getElementById('heritageIntro').textContent = fallbackData.heritage.intro;
+      }
+
+      if (data.craft && data.craft.sections) {
+        if (data.craft.sections[1]) {
+          document.getElementById('craftPreview1Title').textContent = data.craft.sections[1].title || fallbackData.craft.sections[1].title;
+          document.getElementById('craftPreview1Desc').textContent = data.craft.sections[1].content ? data.craft.sections[1].content.substring(0, 200) + '...' : fallbackData.craft.sections[1].content.substring(0, 200) + '...';
+        }
+        if (data.craft.sections[0]) {
+          document.getElementById('craftPreview2Title').textContent = data.craft.sections[0].title || fallbackData.craft.sections[0].title;
+          document.getElementById('craftPreview2Desc').textContent = data.craft.sections[0].content ? data.craft.sections[0].content.substring(0, 200) + '...' : fallbackData.craft.sections[0].content.substring(0, 200) + '...';
+        }
+      } else {
+        document.getElementById('craftPreview1Title').textContent = fallbackData.craft.sections[1].title;
+        document.getElementById('craftPreview1Desc').textContent = fallbackData.craft.sections[1].content.substring(0, 200) + '...';
+        document.getElementById('craftPreview2Title').textContent = fallbackData.craft.sections[0].title;
+        document.getElementById('craftPreview2Desc').textContent = fallbackData.craft.sections[0].content.substring(0, 200) + '...';
+      }
+
+      document.getElementById('footerTagline').textContent = data.site?.tagline || fallbackData.site.tagline;
+      document.getElementById('footerContact').textContent = data.contact?.headquarters || fallbackData.contact.headquarters;
+      document.getElementById('footerEmail').textContent = data.contact?.email || fallbackData.contact.email;
+
+      document.title = (data.site?.title || fallbackData.site.title) + ' | Official Website';
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    }
+
+    document.addEventListener('DOMContentLoaded', loadContent);
+  </script>
+  <script src="js/main.js"></script>
+</body>
+</html>
